@@ -1,6 +1,7 @@
 package com.misionsinfronteras.dto;
 
 import com.misionsinfronteras.model.Categoria;
+import com.misionsinfronteras.model.EstadoRecurso;
 import com.misionsinfronteras.model.Idioma;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -40,4 +41,6 @@ public class RecursoDTO {
     private Boolean publicado;
 
     private LocalDateTime fechaCreacion;
+
+    private EstadoRecurso estado;
 }
