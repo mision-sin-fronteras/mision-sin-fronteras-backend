@@ -1,7 +1,6 @@
 package com.misionsinfronteras.controller;
 
-import com.misionsinfronteras.dto.BibliaApiDTO;
-import com.misionsinfronteras.dto.SincronizacionTraduccionesDTO;
+import com.misionsinfronteras.dto.*;
 import com.misionsinfronteras.service.BibliaApiService;
 
 import com.misionsinfronteras.service.TraduccionBiblicaImportacionService;
@@ -30,5 +29,20 @@ public class BibliaApiController {
     @PostMapping("/sincronizar")
     public SincronizacionTraduccionesDTO sincronizarTraducciones() {
         return traduccionBiblicaImportacionService.sincronizarTraducciones();
+    }
+
+    @GetMapping("/{bibliaId}/libros")
+    public List<LibroBiblicoDTO> obtenerLibros(@PathVariable String bibliaId) {
+        return bibliaApiService.obtenerLibros(bibliaId);
+    }
+
+    @GetMapping("/{bibliaId}/libros/{libroId}/capitulos")
+    public List<CapituloResumenDTO> obtenerCapitulos(@PathVariable String bibliaId, @PathVariable String libroId) {
+        return bibliaApiService.obtenerCapitulos(bibliaId, libroId);
+    }
+
+    @GetMapping("/{bibliaId}/capitulos/{capituloId}")
+    public CapituloBiblicoDTO obtenerCapitulo(@PathVariable String bibliaId, @PathVariable String capituloId) {
+        return bibliaApiService.obtenerCapitulo(bibliaId, capituloId);
     }
 }

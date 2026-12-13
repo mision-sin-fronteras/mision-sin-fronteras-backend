@@ -10,7 +10,7 @@ import com.misionsinfronteras.repository.IdiomaRepository;
 import com.misionsinfronteras.repository.TraduccionBiblicaRepository;
 import com.misionsinfronteras.service.TraduccionBiblicaImportacionService;
 import jakarta.transaction.Transactional;
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -21,14 +21,14 @@ import java.util.Optional;
 @Service
 public class TraduccionBiblicaImportacionServiceImpl implements TraduccionBiblicaImportacionService {
 
-    @Autowired
-    private TraduccionBiblicaRepository traduccionRepository;
 
-    @Autowired
-    private IdiomaRepository idiomaRepository;
+    private final TraduccionBiblicaRepository traduccionRepository;
 
-    @Autowired
-    private RestClient restClient;
+
+    private final IdiomaRepository idiomaRepository;
+
+
+    private final RestClient restClient;
 
     public TraduccionBiblicaImportacionServiceImpl(
             TraduccionBiblicaRepository traduccionRepository,
