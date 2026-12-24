@@ -11,4 +11,5 @@ import lombok.NoArgsConstructor;
 public class UsuarioLoginDTO {
     private String userName;
     private String password;
+    private String email;
 }

@@ -24,4 +24,6 @@ public class UsuarioLogin {
     private String password;
     @Column(name = "ROL")
     private String rol;
+    @Column(name = "EMAIL", length = 254, nullable = true)
+    private String email;
 }
