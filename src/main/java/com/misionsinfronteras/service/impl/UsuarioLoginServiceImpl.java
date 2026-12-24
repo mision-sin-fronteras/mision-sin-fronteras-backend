@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -32,20 +33,43 @@ public class UsuarioLoginServiceImpl implements UsuarioLoginService {
     private final ModelMapper modelMapper;
     private final JwtService jwtService;
 
+
     @Override
     public UsuarioLoginResponseDTO login(UsuarioLoginDTO request) {
+
         Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getUserName(), request.getPassword())
+                new UsernamePasswordAuthenticationToken(
+                        request.getUserName(),
+                        request.getPassword()
+                )
         );
 
-        SecurityContextHolder.getContext().setAuthentication(authentication);
+        SecurityContext context = SecurityContextHolder.createEmptyContext();
+        context.setAuthentication(authentication);
+        SecurityContextHolder.setContext(context);
 
-        UsuarioLoginDetailsImpl userDetails = (UsuarioLoginDetailsImpl) authentication.getPrincipal();
-        String role = userDetails.getAuthorities().iterator().next().getAuthority().replace("ROLE_", "");
-        String token = jwtService.generateToken(userDetails.getUsername(), role);
+        UsuarioLoginDetailsImpl userDetails =
+                (UsuarioLoginDetailsImpl) authentication.getPrincipal();
 
-        return new UsuarioLoginResponseDTO(userDetails.getUsername(), "Login exitoso", role, token);
+        String role = userDetails.getAuthorities()
+                .iterator()
+                .next()
+                .getAuthority()
+                .replace("ROLE_", "");
+
+        String token = jwtService.generateToken(
+                userDetails.getUsername(),
+                role
+        );
+
+        return new UsuarioLoginResponseDTO(
+                userDetails.getUsername(),
+                "Login exitoso",
+                role,
+                token
+        );
     }
+
 
     @Override
     @Transactional
@@ -60,7 +84,7 @@ public class UsuarioLoginServiceImpl implements UsuarioLoginService {
         UsuarioLogin nuevo = new UsuarioLogin();
         nuevo.setUserName(userName);
         nuevo.setPassword(passwordEncoder.encode(request.getPassword()));
-        nuevo.setRol(ROL_USUARIO); // las cuentas públicas nunca son ADMIN
+        nuevo.setRol(ROL_USUARIO);
 
         usuarioLoginRepository.save(nuevo);
 

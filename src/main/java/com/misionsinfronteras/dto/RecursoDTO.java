@@ -1,8 +1,7 @@
 package com.misionsinfronteras.dto;
 
-import com.misionsinfronteras.model.Categoria;
+
 import com.misionsinfronteras.model.EstadoRecurso;
-import com.misionsinfronteras.model.Idioma;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,11 +21,11 @@ public class RecursoDTO {
 
     private String descripcion;
 
-    private Idioma idioma;
+    private IdiomaDTO idioma;
 
     private TipoRecursoDTO tipoRecurso;
 
-    private Categoria categoria;
+    private CategoriaDTO categoria;
 
     private String urlContenido;
 

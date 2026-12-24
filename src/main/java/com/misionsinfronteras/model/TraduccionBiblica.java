@@ -42,7 +42,7 @@ public class TraduccionBiblica {
     @Column(name = "URL_FUENTE")
     private String urlFuente;
 
-    @Column(name = "LICENCIA")
+    @Column(name = "LICENCIA",  columnDefinition = "TEXT")
     private String licencia;
 
     @Column(name = "ACTIVO")
