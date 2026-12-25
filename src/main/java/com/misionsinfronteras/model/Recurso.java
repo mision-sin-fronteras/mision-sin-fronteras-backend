@@ -25,7 +25,7 @@ public class Recurso {
     @Column(name = "TITULO")
     private String titulo;
 
-    @Column(name = "DESCRIPCION")
+    @Column(name = "DESCRIPCION", columnDefinition = "TEXT")
     private String descripcion;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -60,4 +60,8 @@ public class Recurso {
 
     @Column(name = "FECHA_CREACION")
     private LocalDateTime fechaCreacion;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "ESTADO", nullable = false)
+    private EstadoRecurso estado = EstadoRecurso.BORRADOR;
 }
