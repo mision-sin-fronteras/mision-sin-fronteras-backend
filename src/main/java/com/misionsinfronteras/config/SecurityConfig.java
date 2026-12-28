@@ -58,7 +58,7 @@ public class SecurityConfig {
                         .authenticationEntryPoint((request, response, authException) -> {
                             response.setContentType("application/json");
                             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                            response.getWriter().write("{\"mensaje\":\"Debés iniciar sesión como administrador para acceder\"}");
+                            response.getWriter().write("{\"mensaje\":\"Debés iniciar sesión para acceder a estas funciones\"}");
                         })
                         .accessDeniedHandler((request, response, accessDeniedException) -> {
                             response.setContentType("application/json");
