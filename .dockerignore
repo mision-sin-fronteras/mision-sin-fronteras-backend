@@ -1,0 +1,10 @@
+.git
+.idea
+.env
+.env.*
+uploads/
+src/
+.mvn/
+mvnw
+mvnw.cmd
+pom.xml
