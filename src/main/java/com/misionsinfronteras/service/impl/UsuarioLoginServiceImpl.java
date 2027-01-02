@@ -7,6 +7,7 @@ import com.misionsinfronteras.exception.DuplicateResourceException;
 import com.misionsinfronteras.model.UsuarioLogin;
 import com.misionsinfronteras.model.UsuarioLoginDetailsImpl;
 import com.misionsinfronteras.repository.UsuarioLoginRepository;
+import com.misionsinfronteras.service.JwtService;
 import com.misionsinfronteras.service.UsuarioLoginService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
